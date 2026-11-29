@@ -95,7 +95,7 @@ on_error() {
 trap 'on_error' ERR
 
 # upload app bundle to appstor server and app sources to aws S3 glacier
-#$CUR_DIR/store.sh $STORE_ARGS
+$CUR_DIR/store.sh $STORE_ARGS
 
 # upload media assets to AWS CDN
 curl -f -v --request POST \
