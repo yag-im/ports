@@ -11,8 +11,8 @@ BASTION_USER = os.environ.get("BASTION_USER", None)
 LOCAL_TUNNEL_PORT = os.environ.get("LOCAL_TUNNEL_PORT", None)
 REMOTE_TUNNEL_PORT = os.environ.get("REMOTE_TUNNEL_PORT", None)
 
-PORTSVC_HOST = os.environ.get("PORTSVC_HOST")
-PORTSVC_PORT = os.environ.get("PORTSVC_PORT")
+YAGSVC_HOST = os.environ.get("YAGSVC_HOST")
+YAGSVC_PORT = os.environ.get("YAGSVC_PORT")
 
 
 def upsert_remote(path_yaml_file: Path) -> None:
@@ -51,7 +51,7 @@ def upsert_remote(path_yaml_file: Path) -> None:
             "POST",
             "--socks5-hostname",
             f"0:{LOCAL_TUNNEL_PORT}",
-            f"http://{PORTSVC_HOST}:{PORTSVC_PORT}/ports/apps/{release_name}/releases/{release_uuid}",
+            f"http://{YAGSVC_HOST}:{YAGSVC_PORT}/ports/apps/{release_name}/releases/{release_uuid}",
             "--header",
             "content-type: application/x-yaml",
             "--data-binary",
@@ -96,7 +96,7 @@ def upsert_local(path_yaml_file: Path) -> None:
             "--request",
             "POST",
             "--url",
-            f"http://{PORTSVC_HOST}:{PORTSVC_PORT}/ports/apps/{release_name}/releases/{release_uuid}",
+            f"http://{YAGSVC_HOST}:{YAGSVC_PORT}/ports/apps/{release_name}/releases/{release_uuid}",
             "--header",
             "content-type: application/x-yaml",
             "--data-binary",

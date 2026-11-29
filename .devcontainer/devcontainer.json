@@ -5,7 +5,7 @@
     },
     "runArgs": [
         "--name=yag-ports",
-        "--add-host=portsvc.yag.dc:host-gateway",
+        "--add-host=yagsvc.yag.dc:host-gateway",
         "--env-file=${localWorkspaceFolder}/.devcontainer/.env",
         "--ipc=host",
         "--device=/dev/dri",

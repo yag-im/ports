@@ -1,0 +1,61 @@
+descr:
+  distro:
+    files:
+      - Road Adventures USA (USA) (Disc 1) (Rerelease).iso
+      - Road Adventures USA (USA) (Disc 2) (Rerelease).iso
+      - Road Adventures USA (USA) (Disc 3) (Rerelease).iso
+    format: 3CD
+    url: https://www.myabandonware.com/game/road-adventures-usa-no3
+    # v1.1
+
+    # orig release version (1.0):
+    # url: https://archive.org/details/Nova_RoadAdventuresUSA_USA # redump orig version is very slow
+    # dosbox-x:win9x - slow
+    # qemu: win9x - also slow... (even with disabled sound accel it cracks)
+    # qemu: winxp - disable sound acceleration (crashes, video artifacts etc)
+    #   QT3 install: select "custom" and only the top entry, otherwise it fails in XP
+  igdb_slug: road-adventures-usa
+  lang: en
+  media_assets:
+  name: Road Adventures USA
+  platform: win
+  publisher: The Learning Company
+  refs:
+    ag_id:
+    lutris_id: road-adventures-usa
+    mg_id: 125357
+    pcgw_id:
+    qz_id:
+  reqs:
+    # readme.txt
+    color_bits: 16
+    screen_height: 600
+    screen_width: 800
+  runner:
+    name: qemu
+    ver: 11.1.3
+  uuid: 01a20bd7-549a-7261-ab5d-8869f6563093
+  year_released: 2000
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WINXPSP3
+        tasks:
+          - mount:
+              letter: '{FIRST_CD_DRIVE_LETTER}'
+              src:
+                - '{DEST_DIR}/{FIRST_CD_DRIVE_LETTER}'
+                - '{DEST_DIR}/{SECOND_CD_DRIVE_LETTER}'
+                - '{DEST_DIR}/{THIRD_CD_DRIVE_LETTER}'
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE' # QT4
+              # disable sound acceleration after install
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\RoadUSA.exe'
+# TODO: even in rerelease, with disabled sound acceleration (to resolve the choppy sound problem), lip-sync is really bad
+# the game requires a 3D-accelerator for a full performance

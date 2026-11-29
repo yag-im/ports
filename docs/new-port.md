@@ -80,14 +80,14 @@ In order to write a new installer follow [Writing installers](installers.md) ins
 
 **Step 4**
 
-Make sure `SQL DB` and `portsvc` services are up and running locally. Update local `SQL DB` instance by invoking
+Make sure `SQL DB` and `yagsvc` services are up and running locally. Update local `SQL DB` instance by invoking
 `upsertAppRelease` function from `scripts/tmp/requests.http`. Alternatively, you can run `curl` directly:
 
     curl -v --request POST \
         --socks5-hostname 0:8022 \
         --header 'content-type: application/x-yaml' \
         --data-binary @/workspaces/ports/ports/games/$IGDB_SLUG/$APP_RELEASE_UUID.yaml \
-        http://portsvc/ports/apps/$IGDB_SLUG/releases/$APP_RELEASE_UUID
+        http://yagsvc/ports/apps/$IGDB_SLUG/releases/$APP_RELEASE_UUID
 
 **Step 4.1**
 

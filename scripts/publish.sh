@@ -95,11 +95,11 @@ on_error() {
 trap 'on_error' ERR
 
 # upload app bundle to appstor server and app sources to aws S3 glacier
-$CUR_DIR/store.sh $STORE_ARGS
+#$CUR_DIR/store.sh $STORE_ARGS
 
 # upload media assets to AWS CDN
 curl -f -v --request POST \
-  --url "http://portsvc.yag.dc:8087/ports/apps/$IGDB_SLUG/releases/$RELEASE_UUID/publish"
+  --url "http://yagsvc.yag.dc:8090/ports/apps/$IGDB_SLUG/releases/$RELEASE_UUID/publish"
 
 # update prod SQLDB
 # SSH tunnel setup: Starts SOCKS proxy in the background

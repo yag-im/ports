@@ -33,7 +33,7 @@ envsubst < $PORTS_ROOT_DIR/scripts/templates/requests.http.tmpl > $PORTS_ROOT_DI
 # next steps
 echo "after updating app descriptor, run:"
 echo "curl --request POST \
-  --url http://portsvc.yag.dc:8087/ports/apps/$IGDB_SLUG/releases/$APP_RELEASE_UUID \
+  --url http://yagsvc.yag.dc:8090/ports/apps/$IGDB_SLUG/releases/$APP_RELEASE_UUID \
   --header 'content-type: application/x-yaml' \
   --header 'user-agent: vscode-restclient' \
   --data-binary '@/workspaces/ports/ports/games/$IGDB_SLUG/$APP_RELEASE_UUID.yaml'"
