@@ -79,7 +79,9 @@ def copy(src: Union[Path, list[Path]], dst: Path, copy_tree: bool = False) -> No
         run_cmd(cmd, shell=True)  # shell=True because otherwise asterisk is not handled properly
 
 
-def template(src: Union[Path, str], dst: Path | None, params: dict, newline: str = "\n") -> str | None:
+def template(
+    src: Union[Path, str], dst: Path | None, params: dict, newline: str = "\n", encoding: str = "UTF-8"
+) -> str | None:
     if isinstance(src, Path):
         with open(src, "r", encoding="UTF-8") as f:
             tmpl_input = f.read()
@@ -87,7 +89,7 @@ def template(src: Union[Path, str], dst: Path | None, params: dict, newline: str
         tmpl_input = src
     output = Template(tmpl_input).render(**params)
     if isinstance(dst, Path):
-        with open(dst, "w", newline=newline, encoding="UTF-8") as f:
+        with open(dst, "w", newline=newline, encoding=encoding) as f:
             f.write(output)
     else:
         return output

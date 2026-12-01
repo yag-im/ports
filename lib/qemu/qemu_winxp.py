@@ -34,6 +34,15 @@ BASE_SCREEN_WIDTH = 800
 BASE_COLOR_BITS = 32
 BASE_AUDIO_DEVICE = "AC97"
 
+# cmd.exe reads batch files in the OEM code page of the guest's system locale, not UTF-8
+# (values match HKLM\SYSTEM\ControlSet001\Control\Nls\CodePage\OEMCP of each bundled image)
+OEM_CODEPAGES = {
+    "en": "cp437",
+    "sv": "cp437",  # english XP with swedish language support, system locale left as en-US
+    "ru": "cp866",
+    "ja": "cp932",
+}
+
 
 @dataclass
 class QemuWinXpConf(QemuConf):
@@ -44,6 +53,7 @@ class QemuWinXpConf(QemuConf):
     screen_width: int = BASE_SCREEN_WIDTH
     audio_device: str = BASE_AUDIO_DEVICE
     reg_file_encoding: str = "utf-16"
+    bat_file_encoding: str | None = None  # defaults to OEM code page derived from lang
     pointer_device: str | None = None
     enable_kvm: bool = True
     safe_disc: str | None = None
@@ -85,14 +95,24 @@ class QemuWinXp(Qemu[QemuWinXpConf]):
             )
 
     def gen_runexit_script(self, cmd: list[str], do_exit: bool, dest_path: PureWindowsPath) -> None:
+        encoding = self.conf.bat_file_encoding or OEM_CODEPAGES[self.conf.lang]
+        cmd_str = "\r\n".join([str(c) for c in cmd])
+        try:
+            cmd_str.encode(encoding)
+        except UnicodeEncodeError as e:
+            raise ValueError(
+                f"RUNEXIT.BAT command contains characters not representable in {encoding} "
+                f"(guest lang: {self.conf.lang}): {cmd_str!r}"
+            ) from e
         with tempfile.TemporaryDirectory() as td:
             tmp_runexit_bat = Path(td) / "RUNEXIT.BAT"
-            tmpl_params = {"cmd": "\r\n".join([str(c) for c in cmd]), "exit": do_exit}
+            tmpl_params = {"cmd": cmd_str, "exit": do_exit}
             template(
                 self.templates_dir / "RUNEXIT.BAT.tmpl",
                 tmp_runexit_bat,
                 params=tmpl_params,
                 newline="\r\n",
+                encoding=encoding,
             )
             self.copy(tmp_runexit_bat, dest_path)
 

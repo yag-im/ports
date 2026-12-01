@@ -185,3 +185,30 @@ def test_run_qemu_passes_cdrom_swap(tmp_path, cd_images, monkeypatch):
     (cmd,) = calls
     assert "file=E,if=none,id=cd0,media=cdrom" in cmd
     assert cmd[cmd.index("-cdrom-swap") + 1] == "drive=cd0,file=F"
+
+
+@pytest.mark.parametrize(
+    "lang,path,encoding",
+    [
+        ("en", "D:\\APP\\Häst & Ponny\\stallet.exe", "cp437"),
+        ("sv", "C:\\Program Files\\Jönssonligan\\Jakten på Mjölner\\Jönssonligan.exe", "cp437"),
+        ("ru", "D:\\APP\\Игра\\game.exe", "cp866"),
+    ],
+)
+def test_runexit_script_uses_guest_oem_codepage(tmp_path, monkeypatch, lang, path, encoding):
+    qemu = _qemu(tmp_path)
+    qemu.conf.lang = lang
+    written = {}
+    monkeypatch.setattr(qemu, "copy", lambda src, _dst: written.setdefault("bytes", Path(src).read_bytes()))
+
+    qemu.gen_runexit_script([f'start /wait "" "{path}"'], do_exit=True, dest_path=PureWindowsPath("D:\\"))
+
+    assert path.encode(encoding) in written["bytes"]
+    assert b"\r\nshutdown -s -t 0\r\n" in written["bytes"]
+
+
+def test_runexit_script_rejects_chars_outside_codepage(tmp_path, monkeypatch):
+    qemu = _qemu(tmp_path)
+    monkeypatch.setattr(qemu, "copy", lambda *_: None)
+    with pytest.raises(ValueError, match="cp437"):
+        qemu.gen_runexit_script(["D:\\APP\\Игра\\game.exe"], do_exit=True, dest_path=PureWindowsPath("D:\\"))
