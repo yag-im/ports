@@ -7,7 +7,7 @@ descr:
   igdb_slug: jonssonligan-jakten-pa-mjolner
   lang: sv
   media_assets:
-  name: "Jönssonligan: Jakten på Mjölner"
+  name: 'Jönssonligan: Jakten på Mjölner'
   platform: win
   publisher: IQ Media Nordic
   refs:
@@ -22,7 +22,7 @@ descr:
     screen_width: 640
   runner:
     name: qemu
-    ver: latest
+    ver: '11.1.3'
   uuid: 019d5988-3eff-701c-b6f8-bea733a31709
   year_released: 1999
   tags:
@@ -33,21 +33,15 @@ installer:
   tasks:
     - copy_src_cd_images:
     - qemu:
-        flavor: WIN98SE
-        conf:
-          audio_device: sb16 # sound distortion on AC97
+        flavor: WINXPSP3
         tasks:
           - mount:
-              src: "{DEST_DIR}"
+              src: '{DEST_DIR}'
               cd_images_as_letters: true
-          # - run:
-          #     path: '{FIRST_CD_DRIVE}\setup.exe' # QT4; also always installs into Program Files
-          #     exit: false
           - run:
-              path: "explorer.exe"
+              path: '{FIRST_CD_DRIVE}\setup.exe' # QT4; also game always installs into "Program Files"
               exit: false
-          # TODO: manually move '{SYSTEM_DRIVE}\Program Files\Jönssonligan\Jakten på Mjölner\*'
-          # into {APP_DIR} and rename exec
           - gen_run_script:
-              path: '{APP_DIR}\Jonssonligan.exe'
+              path: '{SYSTEM_DRIVE}\Program Files\Jönssonligan\Jakten på Mjölner\Jönssonligan.exe'
               exit: false
+# TODO: manually disable sound acceleration to resolve a sound distortion issue
