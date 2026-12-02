@@ -1,0 +1,48 @@
+descr:
+  distro:
+    files:
+      - Mike & Spike.img
+    format: 1CD
+    url: https://archive.org/download/MikeandSpike/Mike%20%26%20Spike.img
+  igdb_slug: radio-addition-with-mike-and-spike
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a23510-ba4b-76e4-b8d4-e4b238ef94d5
+      # TODO: fake cover
+    screenshots: []
+  name: Radio Addition with Mike and Spike
+  platform: win
+  publisher: Panasonic Interactive Media
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id: 217856
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a23510-ba4b-76e4-b8d4-e4b238ef94d5
+  year_released: 1996
+  tags:
+    - kids
+    - edutainment
+    - math
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+          - gen_run_script:
+              path: '{FIRST_CD_DRIVE}\SRADD.EXE'

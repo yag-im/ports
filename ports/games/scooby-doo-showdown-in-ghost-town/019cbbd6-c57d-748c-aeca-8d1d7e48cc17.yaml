@@ -7,7 +7,7 @@ descr:
   igdb_slug: scooby-doo-showdown-in-ghost-town
   lang: en
   media_assets:
-  name: "Scooby-Doo: Showdown in Ghost Town"
+  name: 'Scooby-Doo: Showdown in Ghost Town'
   platform: win
   publisher: The Learning Company
   refs:
@@ -24,24 +24,25 @@ descr:
       lock_pointer: true # requires custom mode for wine
   runner:
     name: wine
-    ver: "11.0"
+    ver: '11.0'
   uuid: 019cbbd6-c57d-748c-aeca-8d1d7e48cc17
   year_released: 2000
   tags:
 installer:
   tasks:
     - extract:
-        src: "{SRC_DIR}"
-        dest: "{DEST_DIR}"
+        src: '{SRC_DIR}'
+        dest: '{DEST_DIR}'
         cd_images_as_letters: true
     - wine:
         # black screen in qemu/winxp; mouse is too fast/jumps in qemu/win98
         tasks:
           - mount:
-              letter: "{FIRST_CD_DRIVE_LETTER}"
-              src: "{DEST_DIR}/{FIRST_CD_DRIVE_LETTER}"
+              letter: '{FIRST_CD_DRIVE_LETTER}'
+              src: '{DEST_DIR}/{FIRST_CD_DRIVE_LETTER}'
           - run:
               path: '{FIRST_CD_DRIVE}\SETUP.EXE' # also installs DX 8
               exit: false
           - gen_run_script:
               path: '{APP_DIR}\scooby.exe'
+# TODO: reported glitch in wine: https://discord.com/channels/1251206620822638684/1251209459271860277/1577502139251691673
