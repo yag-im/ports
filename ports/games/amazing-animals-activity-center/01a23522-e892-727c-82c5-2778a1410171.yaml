@@ -1,0 +1,48 @@
+descr:
+  distro:
+    files:
+      - FDJUR.iso
+    format: 1CD
+    url: https://archive.org/download/amazing_animals_swe/FDJUR.iso
+  igdb_slug: amazing-animals-activity-center
+  lang: sv
+  media_assets:
+    cover:
+      image_id: 01a23522-e892-727c-82c5-2778a1410171
+    screenshots: []
+  name: Fantastiska Djur
+  platform: win
+  publisher: Levande Böcker
+  refs:
+    ag_id:
+    lutris_id: amazing-animals-activity-center
+    mg_id: 199042
+    pcgw_id:
+    qz_id:
+  reqs:
+    # readme.txt
+    color_bits: 16
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a23522-e892-727c-82c5-2778a1410171
+  year_released: 1998
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN95OSR25 # sv version fails to install in WIN311 (hangs on INI file update at 90%)
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE' # QT 2.1.2
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\AANIMALS.EXE'
