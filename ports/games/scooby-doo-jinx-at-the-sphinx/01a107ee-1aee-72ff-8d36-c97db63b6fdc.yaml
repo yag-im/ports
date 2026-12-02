@@ -17,12 +17,14 @@ descr:
     pcgw_id: Scooby-Doo!_Jinx_at_the_Sphinx
     qz_id:
   reqs:
+    # there is a 1024x768 bmp somewhere in setup folders, so game supports this resolution, but users reported slowness
+    # and sound hiccups: https://discord.com/channels/1251206620822638684/1251209459271860277/1577485007876919492
     color_bits: 16
-    screen_height: 768
-    screen_width: 1024
+    screen_height: 600
+    screen_width: 800
   runner:
     name: qemu
-    ver: latest
+    ver: '11.1.3'
   uuid: 01a107ee-1aee-72ff-8d36-c97db63b6fdc
   year_released: 2001
   tags:

@@ -117,7 +117,7 @@ done
 # API call via SOCKS5 proxy
 # Using 0:$SOCKS_PORT (localhost:8022) to route the request through the tunnel
 curl -f -v --request POST \
-  --socks5-hostname "0:$SOCKS_PORT" "http://portsvc/ports/apps/$IGDB_SLUG/releases/$RELEASE_UUID" \
+  --socks5-hostname "0:$SOCKS_PORT" "http://yagsvc/ports/apps/$IGDB_SLUG/releases/$RELEASE_UUID" \
   --header "content-type: application/x-yaml" \
   --data-binary "@/workspaces/ports/ports/games/$IGDB_SLUG/$RELEASE_UUID.yaml"
 
