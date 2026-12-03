@@ -1,0 +1,47 @@
+descr:
+  distro:
+    files:
+      - Colors_and_shapes.iso
+    format: 1CD
+    url: https://www.myabandonware.com/game/shades-jb-s-colors-and-shapes-workshop-glt
+  igdb_slug: shades-and-jb-s-colors-and-shapes-workshop
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a239d1-29fd-77a0-8758-32fbbd04621c
+    screenshots: []
+  name: Shades & JB's Colors and Shapes Workshop
+  platform: win
+  publisher: VTech Electronics North America
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id: 197502
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a239d1-29fd-77a0-8758-32fbbd04621c
+  year_released: 1995
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\COLORS.EXE'
