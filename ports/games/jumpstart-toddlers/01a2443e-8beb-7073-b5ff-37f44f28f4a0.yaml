@@ -1,0 +1,48 @@
+descr:
+  distro:
+    files:
+      - Lek & Laer - Minsting (Sweden) (Rerelease).cue
+    format: 1CD
+    url: Lek & Laer - Minsting (Sweden) (Rerelease).zip # redump
+  igdb_slug: jumpstart-toddlers
+  lang: sv
+  media_assets:
+    cover:
+      image_id: 01a2443e-8beb-7073-b5ff-37f44f28f4a0
+    screenshots: []
+  name: 'Lek & Laer: Minsting'
+  platform: win
+  publisher: Levande Böcker
+  refs:
+    ag_id:
+    lutris_id: jumpstart-toddlers
+    mg_id: 118966
+    pcgw_id: JumpStart_Toddlers
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2443e-8beb-7073-b5ff-37f44f28f4a0
+  year_released: 2000
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}/{descr[distro][files][0]}'
+              letter: '{FIRST_CD_DRIVE_LETTER}'
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\TODDLER.EXE'
+              exit: false
