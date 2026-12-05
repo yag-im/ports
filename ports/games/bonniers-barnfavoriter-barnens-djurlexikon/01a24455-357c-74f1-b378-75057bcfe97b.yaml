@@ -1,0 +1,47 @@
+descr:
+  distro:
+    files:
+      - DJUR.iso
+    format: 1CD
+    url: https://archive.org/download/djur_20260912/DJUR.iso
+  igdb_slug: bonniers-barnfavoriter-barnens-djurlexikon
+  lang: sv
+  media_assets:
+    cover:
+      image_id: 01a24455-357c-74f1-b378-75057bcfe97b
+    screenshots: []
+  name: 'Bonniers Barnfavoriter: Barnens djurlexikon'
+  platform: win
+  publisher: Erlandssen Media Publishing
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a24455-357c-74f1-b378-75057bcfe97b
+  year_released: 1999
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{FIRST_CD_DRIVE}\DJUR.EXE'
