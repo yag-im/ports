@@ -56,6 +56,14 @@ class QemuFlavor(StrEnum):
     WIN98SE = "win98se"
 
 
+class RegDword(int):
+    """A REG_DWORD value written to .reg files by its numeric value.
+
+    Plain ints passed to `upd_reg` are written digit-for-digit as hex (e.g. 20 -> dword:00000020 == 32),
+    which can't express values containing hex letters; RegDword(15) -> dword:0000000f.
+    """
+
+
 @dataclass
 class QemuConf:
     flavor: QemuFlavor
@@ -419,6 +427,8 @@ class Qemu((Protocol[T])):
                     if isinstance(val, str):
                         val = val.replace("\\", "\\\\")  # escape
                         val = f'"{val}"'  # quote
+                    elif isinstance(val, RegDword):
+                        val = f"dword:{val:08x}"
                     elif isinstance(val, int):
                         val = f"{val:>08d}"  # pad with zeroes
                         val = f"dword:{val}"

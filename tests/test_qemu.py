@@ -207,6 +207,26 @@ def test_runexit_script_uses_guest_oem_codepage(tmp_path, monkeypatch, lang, pat
     assert b"\r\nshutdown -s -t 0\r\n" in written["bytes"]
 
 
+def test_disable_sound_hw_acceleration_reg_file(tmp_path, monkeypatch):
+    qemu = _qemu(tmp_path)
+    written = {}
+    monkeypatch.setattr(
+        qemu, "copy", lambda src, _dst: written.setdefault("text", Path(src).read_text(encoding="utf-16"))
+    )
+    monkeypatch.setattr(qemu, "run_exec", lambda *_, **__: None)
+    monkeypatch.setattr(qemu, "rm", lambda *_: None)
+
+    qemu.disable_sound_hw_acceleration()
+
+    base = (
+        "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Hardware Profiles\\0001\\System\\CurrentControlSet\\Enum\\PCI\\"
+        "VEN_8086&DEV_2415&SUBSYS_00008086&REV_01\\3&267A616A&0&28\\DirectSound"
+    )
+    text = written["text"]
+    assert f'[{base}\\Mixer Defaults]\n"Acceleration"=dword:0000000f\n' in text
+    assert f'[{base}\\Device Presence]\n"VxD"=dword:00000000\n"WDM"=dword:00000000\n' in text
+
+
 def test_runexit_script_rejects_chars_outside_codepage(tmp_path, monkeypatch):
     qemu = _qemu(tmp_path)
     monkeypatch.setattr(qemu, "copy", lambda *_: None)

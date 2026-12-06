@@ -207,3 +207,9 @@ Otherwise (in case it's just e.g. a more performant runner update) better leave 
 
 Q: How to fix distorted sound in QEMU?
 A: Disable hardware sound acceleration under Volume → Advanced Properties.
+For WinXP ports, this can be done by the installer:
+
+    - qemu:
+        flavor: WINXPSP3
+        conf:
+          disable_sound_hw_accel: true

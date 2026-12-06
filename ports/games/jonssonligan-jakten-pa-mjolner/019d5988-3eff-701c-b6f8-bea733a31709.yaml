@@ -1,9 +1,10 @@
 descr:
   distro:
     files:
-      - jonssonligan_jakten_pa_mjolner.iso
+      - Joenssonligan - Jakten pa Mjoelner (Sweden) (Rerelease) (Alt).bin
     format: 1CD
-    url: https://archive.org/download/jonssonligan_jakten_pa_mjolner/jonssonligan_jakten_pa_mjolner.iso
+    url: Joenssonligan - Jakten pa Mjoelner (Sweden) (Rerelease) (Alt).zip # redump
+    # url: https://archive.org/download/jonssonligan_jakten_pa_mjolner/jonssonligan_jakten_pa_mjolner.iso
   igdb_slug: jonssonligan-jakten-pa-mjolner
   lang: sv
   media_assets:
@@ -24,7 +25,7 @@ descr:
     name: qemu
     ver: '11.1.3'
   uuid: 019d5988-3eff-701c-b6f8-bea733a31709
-  year_released: 1999
+  year_released: 2000
   tags:
     - kids
     - edutainment
@@ -34,14 +35,17 @@ installer:
     - copy_src_cd_images:
     - qemu:
         flavor: WINXPSP3
+        conf:
+          disable_sound_hw_accel: true
         tasks:
           - mount:
               src: '{DEST_DIR}'
               cd_images_as_letters: true
           - run:
-              path: '{FIRST_CD_DRIVE}\setup.exe' # QT4; also game always installs into "Program Files"
+              path: '{FIRST_CD_DRIVE}\setup.exe' # QT4; also always installs into "Program Files"
               exit: false
           - gen_run_script:
-              path: '{SYSTEM_DRIVE}\Program Files\Jönssonligan\Jakten på Mjölner\Jönssonligan.exe'
-              exit: false
-# TODO: manually disable sound acceleration to resolve a sound distortion issue
+              path: '{SYSTEM_DRIVE}\Program Files\IQ Media\Jakten på Mjölner\Jönssonligan.exe'
+# TODO: reported hang in qemu after Mona Lisa picture is taken (both 9x/XP, disabling KVM didn't help)
+# https://discord.com/channels/1251206620822638684/1251209459271860277/1578482786862501961
+# Worked in DOSBox-X. It's very slow, and it actually also hung on the first attempt after Mona Lisa picture was taken, but worked on the second one.
