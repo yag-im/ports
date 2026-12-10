@@ -41,10 +41,8 @@ installer:
               src: '{DEST_DIR}'
               cd_images_as_letters: true
           - run:
-              # path: explorer.exe
               path: '{FIRST_CD_DRIVE}\setup\SETUP.EXE'
               exit: false
-
           - gen_run_script:
               path: '{FIRST_CD_DRIVE}\SETUP\se\MAGICEDI.EXE'
               work_dir: '{APP_DIR}\Lär dig stava'

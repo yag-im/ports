@@ -1,0 +1,48 @@
+descr:
+  distro:
+    files:
+      - 901097C1A.iso
+    format: 2CD
+    url: https://archive.org/details/en_resa_i_naturens_varld_swe
+  igdb_slug: en-resa-i-naturens-varld
+  lang: sv
+  media_assets:
+    cover:
+      image_id: 01a25dfa-df79-7e06-a95c-0bc6991e0d24
+    screenshots: []
+  name: En resa i naturens värld [CD1]
+  platform: win
+  publisher: Young Genius
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 16
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a25dfa-df79-7e06-a95c-0bc6991e0d24
+  year_released: 1998
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WINXPSP3
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{FIRST_CD_DRIVE}\NATUREN\1000.EXE'
+              work_dir: '{APP_DIR}'
