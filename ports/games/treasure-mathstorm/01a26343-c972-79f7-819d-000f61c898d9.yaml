@@ -1,0 +1,51 @@
+descr:
+  distro:
+    files:
+      - Leap Ahead! Math (USA).bin
+    format: 1CD
+    url: Leap Ahead! Math (USA).zip # redump
+    # v2.03
+    # ages 6-9
+  igdb_slug: treasure-mathstorm
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a26343-c972-79f7-819d-000f61c898d9
+    screenshots: []
+  name: Leap Ahead! Math
+  platform: win
+  publisher: The Learning Company
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    # install\help.txt
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a26343-c972-79f7-819d-000f61c898d9
+  year_released: 1999
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        # app_drive_size: 20 # uses 13
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\TMS16.EXE'
