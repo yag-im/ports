@@ -1,0 +1,47 @@
+descr:
+  distro:
+    files:
+      - Trodde Du Ja! (Sweden).bin
+    format: 1CD
+    url: Trodde Du Ja! (Sweden).zip # redump
+  igdb_slug: trodde-du-ja
+  lang: sv
+  media_assets:
+    cover:
+      image_id: 01a27d02-d0b8-71b3-838f-304ef85ac68c
+    screenshots: []
+  name: 'Trodde Du Ja!'
+  platform: win
+  publisher: Ahead Multimedia AB
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id: 174734
+    pcgw_id:
+    qz_id:
+  reqs:
+    # with 8 bits color app raises a warning on startup
+    color_bits: 16
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: '2026.10.01'
+  uuid: 01a27d02-d0b8-71b3-838f-304ef85ac68c
+  year_released: 1997
+  tags:
+    - kids
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\INSTALL.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{SYSTEM_DRIVE}\AHEAD\TDJ_DJUR\TDJ.EXE'
