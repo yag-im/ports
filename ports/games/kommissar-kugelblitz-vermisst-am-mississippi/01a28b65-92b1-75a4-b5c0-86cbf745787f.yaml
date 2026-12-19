@@ -1,0 +1,43 @@
+descr:
+  distro:
+    files:
+      - Kommissar Kugelblitz - Vermisst am Mississippi.iso
+    format: 1CD
+    url: https://archive.org/download/20220210_20220210_1423/Kommissar%20Kugelblitz%20-%20Vermisst%20am%20Mississippi.iso
+  igdb_slug: kommissar-kugelblitz-vermisst-am-mississippi
+  lang: de
+  media_assets:
+  name: 'Kommissar Kugelblitz: Vermisst am Mississippi'
+  platform: win
+  publisher: Terzio
+  refs:
+    ag_id:
+    lutris_id: kommissar-kugelblitz-vermisst-am-mississippi
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 16
+    screen_height: 600
+    screen_width: 800
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a28b65-92b1-75a4-b5c0-86cbf745787f
+  year_released: 2000
+  tags:
+    - kommissar-kugelblitz
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WINXPSP3
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\AUTORUN.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\Kommissar Kugelblitz 1.exe'

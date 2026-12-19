@@ -1,0 +1,45 @@
+descr:
+  distro:
+    files:
+      - Cheerios - Play Time (USA).bin
+    format: 1CD
+    url: Cheerios - Play Time (USA).zip # redump
+  igdb_slug: cheerios-play-time
+  lang: en
+  media_assets:
+  name: Cheerios Play Time
+  platform: win
+  publisher: Simon & Schuster
+  refs:
+    ag_id:
+    lutris_id: cheerios-play-time
+    mg_id: 19400
+    pcgw_id: Cheerios_Play_Time
+    qz_id:
+  reqs:
+    color_bits: 16
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a28241-ee95-77d8-bdb9-7c14e2645675
+  year_released: 2001
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WINXPSP3
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{SYSTEM_DRIVE}\Program Files\CHEERI~1\Cheerios.exe' # using short name because of ® symbol usage
+              exit: false # fails to run with runexit, maybe because of a short name?
