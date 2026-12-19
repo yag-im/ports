@@ -36,7 +36,7 @@ installer:
               src: '{DEST_DIR}'
               cd_images_as_letters: true
           - run:
-              path: '{FIRST_CD_DRIVE}\Setup.exe'
+              path: '{FIRST_CD_DRIVE}\Setup.exe' # will ask for CD2 - select drive F:
           - umount:
               letter: '{FIRST_CD_DRIVE_LETTER}'
           - umount:
