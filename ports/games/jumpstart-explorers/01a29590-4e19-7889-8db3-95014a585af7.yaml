@@ -1,0 +1,44 @@
+descr:
+  distro:
+    files:
+      - JumpStart Explorers (USA) (Rerelease).bin
+    format: 1CD
+    url: JumpStart Explorers (USA) (Rerelease).zip # redump
+  igdb_slug: jumpstart-explorers
+  lang: en
+  media_assets:
+  name: JumpStart Explorers
+  platform: win
+  publisher: Knowledge Adventure
+  refs:
+    ag_id:
+    lutris_id: jumpstart-explorers
+    mg_id: 209951
+    pcgw_id: JumpStart_Explorers
+    qz_id:
+  reqs:
+    color_bits: 16
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a29590-4e19-7889-8db3-95014a585af7
+  year_released: 2005
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WINXPSP3
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\install.exe' # QT5
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\JumpStart Explorers\JSExplorers.exe'

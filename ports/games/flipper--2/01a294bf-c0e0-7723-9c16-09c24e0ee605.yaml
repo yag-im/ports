@@ -17,6 +17,7 @@ descr:
     pcgw_id:
     qz_id:
   reqs:
+    # readme pdf
     color_bits: 8
     screen_height: 480
     screen_width: 640
