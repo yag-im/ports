@@ -1,0 +1,44 @@
+descr:
+  distro:
+    files:
+      - Flipper (USA).bin
+    format: 1CD
+    url: Flipper (USA).zip # redump
+  igdb_slug: flipper--2
+  lang: en
+  media_assets:
+  name: Flipper
+  platform: win
+  publisher: Brainstorm Software
+  refs:
+    ag_id:
+    lutris_id: flipper--2
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a294bf-c0e0-7723-9c16-09c24e0ee605
+  year_released: 1996
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\FLIP16.EXE'
