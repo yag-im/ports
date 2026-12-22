@@ -4,10 +4,11 @@ descr:
       - JSLG Phonics.iso
     format: 1CD
     url: https://archive.org/download/jumpstart-learning-games-phonics-version-1.01-2001-variant/JSLG%20Phonics.iso
+    # 1.01-2001-variant
   igdb_slug: jumpstart-phonics
   lang: en
   media_assets:
-  name: JumpStart Phonics
+  name: 'JumpStart Learning Games: Phonics'
   platform: win
   publisher: Knowledge Adventure
   refs:
@@ -34,7 +35,7 @@ installer:
         flavor: WIN98SE # for 8-bit color support
         tasks:
           - mount:
-              src: "{DEST_DIR}"
+              src: '{DEST_DIR}'
               cd_images_as_letters: true
           - run:
               path: '{FIRST_CD_DRIVE}\SETUP.EXE'
