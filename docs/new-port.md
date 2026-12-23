@@ -206,10 +206,11 @@ where `d117352e-b8b6-40bc-853f-25dd8f62c472` is a UUID of updated port. Be caref
 Otherwise (in case it's just e.g. a more performant runner update) better leave cloned versions as is as they may contain users' saves.
 
 Q: How to fix distorted sound in QEMU?
-A: Disable hardware sound acceleration under Volume → Advanced Properties.
-For WinXP ports, this can be done by the installer:
+A: Disable hardware sound acceleration under Volume → Advanced Properties (WinXP)
+or Multimedia → Audio → Playback → Advanced Properties → Performance (Win98).
+This can be done by the installer (works with the default AC97 audio device only):
 
     - qemu:
-        flavor: WINXPSP3
+        flavor: WINXPSP3  # or WIN98SE
         conf:
           disable_sound_hw_accel: true

@@ -6,6 +6,11 @@ from pathlib import Path
 import guestfs
 
 
+def _has_ctrl_chars(path: Path) -> bool:
+    # e.g. Mac "Icon\r" files on hybrid CDs, which can't be stored on FAT/NTFS
+    return any(ord(c) < 32 for c in str(path))
+
+
 def rm(image_path: Path, guest_path: str):
     g = guestfs.GuestFS(python_return_dict=True)
     g.add_drive(str(image_path))
@@ -97,6 +102,9 @@ def copy(src_img_path: Path | None, src_file_path: Path, dst_img_path: Path | No
                 g_dst.mkdir_p(str(root))
                 for sub in f.rglob("*"):
                     rel_sub = sub.relative_to(f)
+                    if _has_ctrl_chars(rel_sub):
+                        print(f"guestfs: skipping file with invalid name: {sub!r}")
+                        continue
                     dst_sub_path = root / rel_sub
                     if sub.is_dir():
                         g_dst.mkdir_p(str(dst_sub_path))
@@ -104,6 +112,9 @@ def copy(src_img_path: Path | None, src_file_path: Path, dst_img_path: Path | No
                         g_dst.mkdir_p(str(dst_sub_path.parent))
                         g_dst.write(str(dst_sub_path), sub.read_bytes())
             else:
+                if _has_ctrl_chars(Path(f.name)):
+                    print(f"guestfs: skipping file with invalid name: {f!r}")
+                    continue
                 dst_path = dst_base / f.name if treat_dst_as_dir or not dst_file_path else dst_base
                 g_dst.mkdir_p(str(dst_path.parent))
                 g_dst.write(str(dst_path), f.read_bytes())
@@ -117,17 +128,21 @@ def copy(src_img_path: Path | None, src_file_path: Path, dst_img_path: Path | No
         g_src = guestfs.GuestFS()
         g_src.add_drive_ro(str(src_img_path))
         g_src.launch()
-        partitions_src = g_src.list_partitions()
-        if not partitions_src:
-            # check if it's an iso image
-            filesystems_src = g_src.list_filesystems()
-            if filesystems_src and filesystems_src[0][1] in {"iso9660", "udf"}:
-                # important: even DVDs (udf) we should mount as CDs (iso) to avoid guestfs ufs driver issues,
-                # e.g. for LIGHTBRINGER.ISO it hangs in infinite loop with error on ls() and find() commands
-                g_src.mount_vfs("ro", "iso9660", filesystems_src[0][0], "/")
-            else:
-                raise RuntimeError(f"No devices/partitions found in {src_img_path}")
+        device_src = g_src.list_devices()[0]
+        try:
+            device_fs_type = g_src.vfs_type(device_src)
+        except RuntimeError:
+            device_fs_type = ""
+        # check the whole device for an iso image first: hybrid Mac/PC CDs carry an Apple partition map,
+        # so list_partitions() returns the map/HFS partitions while the PC side lives on the whole device
+        if device_fs_type in {"iso9660", "udf"}:
+            # important: even DVDs (udf) we should mount as CDs (iso) to avoid guestfs ufs driver issues,
+            # e.g. for LIGHTBRINGER.ISO it hangs in infinite loop with error on ls() and find() commands
+            g_src.mount_vfs("ro", "iso9660", device_src, "/")
         else:
+            partitions_src = g_src.list_partitions()
+            if not partitions_src:
+                raise RuntimeError(f"No devices/partitions found in {src_img_path}")
             g_src.mount(partitions_src[0], "/")
         # new code
         all_matches = []

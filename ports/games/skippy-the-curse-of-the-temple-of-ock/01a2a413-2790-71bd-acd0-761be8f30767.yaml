@@ -1,0 +1,53 @@
+descr:
+  distro:
+    files:
+      - Skippy - The Curse of the Temple of Ock.iso
+    format: 1CD
+    url: https://www.legendsworld.net/adventure/game/5029
+  igdb_slug: skippy-the-curse-of-the-temple-of-ock
+  lang: en
+  media_assets:
+  name: 'Skippy: The Curse Of The Temple Of Ock'
+  platform: win
+  publisher: Malmberg
+  refs:
+    ag_id:
+    lutris_id: skippy-the-curse-of-the-temple-of-ock
+    mg_id: 246926
+    pcgw_id:
+    qz_id: 325
+  reqs:
+    color_bits: 16
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a2a413-2790-71bd-acd0-761be8f30767
+  year_released: 2000
+  tags:
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WIN98SE # throws an error on startup in WINXP3 (but can be played)
+        conf:
+          disable_sound_hw_accel: true
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - copy:
+              src: '{FIRST_CD_DRIVE}\*'
+              dest: '{APP_DIR}'
+          - extract:
+              src: '{SRC_DIR}/patches/Skippy.zip'
+              dest: '{APP_DIR}'
+              files:
+                - 'Skippy/*'
+          - run:
+              path: '{FIRST_CD_DRIVE}\qt4install\quicktimeinstaller.exe'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\Skippy.exe'
+# TODO: sound hiccups in intros

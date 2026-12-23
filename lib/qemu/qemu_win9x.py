@@ -17,6 +17,7 @@ from lib.qemu.qemu import (
     Qemu,
     QemuConf,
     QemuFlavor,
+    RegDword,
 )
 
 # pylint: disable=useless-parent-delegation
@@ -27,6 +28,10 @@ BASE_MEMORY = 256
 BASE_SCREEN_WIDTH = 640
 BASE_COLOR_BITS = 16
 BASE_AUDIO_DEVICE = "AC97"
+
+# DirectSound settings of the QEMU AC97 device (Enum\PCI\VEN_8086&DEV_2415...\BUS_00&DEV_03&FUNC_00 -> MEDIA\0011)
+# as enumerated in the bundled 98SE images
+AC97_DIRECTSOUND_REG_KEY = "HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\Class\\MEDIA\\0011\\DirectSound"
 
 
 @dataclass
@@ -41,11 +46,29 @@ class QemuWin9xConf(QemuConf):
     pointer_device: str | None = None
     enable_kvm: bool = True
     safe_disc: str | None = None
+    # fixes distorted sound in some games
+    disable_sound_hw_accel: bool = False
 
 
 class QemuWin9x(Qemu[QemuWin9xConf]):
     def __init__(self, root_dir: Path, app_descr: AppDesc, conf: QemuWin9xConf = QemuWin9xConf()) -> None:
         super().__init__(root_dir, app_descr, conf)
+        if self.conf.disable_sound_hw_accel:
+            self.disable_sound_hw_acceleration()
+
+    def disable_sound_hw_acceleration(self) -> None:
+        # same as Multimedia -> Audio -> Playback -> Advanced Properties -> Performance -> Hardware acceleration: None
+        self.upd_reg(
+            {
+                f"{AC97_DIRECTSOUND_REG_KEY}\\Mixer Defaults": [
+                    {"Acceleration": RegDword(15)},
+                ],
+                f"{AC97_DIRECTSOUND_REG_KEY}\\Device Presence": [
+                    {"VxD": RegDword(0)},
+                    {"WDM": RegDword(0)},
+                ],
+            }
+        )
 
     def set_display_params(self, screen_width: int, screen_height: int, color_bits: int):
         self.upd_reg(
