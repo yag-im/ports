@@ -1,0 +1,50 @@
+descr:
+  distro:
+    files:
+      - Reader Rabbit Preschool - Sparkle Star Rescue.iso
+    format: 1CD
+    url: https://oldgamesdownload.com/game/reader-rabbit-preschool-sparkle-star-rescue-sn1
+  igdb_slug: reader-rabbit-preschool-sparkle-star-rescue
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2a0e5-18db-78e9-8356-662a3fd69eec
+    screenshots: []
+  name: 'Reader Rabbit Preschool: Sparkle Star Rescue'
+  platform: win
+  publisher: The Learning Company
+  refs:
+    ag_id:
+    lutris_id: reader-rabbit-preschool-sparkle-star-rescue
+    mg_id: 86777
+    pcgw_id: Reader_Rabbit_Preschool:_Sparkle_Star_Rescue
+    qz_id:
+  reqs:
+    color_bits: 16
+    screen_height: 600
+    screen_width: 800
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a2a0e5-18db-78e9-8356-662a3fd69eec
+  year_released: 2001
+  tags:
+    - kids
+    - edutainment
+    - reader-rabbit
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WIN98SE
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE' # QT5
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\Preschool Sparkle Star Rescue.exe'
+# qemu:WINXPSP3 - file write protection error
+# fails to start afterward
