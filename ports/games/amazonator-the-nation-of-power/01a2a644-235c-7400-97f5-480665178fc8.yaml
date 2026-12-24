@@ -1,0 +1,42 @@
+descr:
+  distro:
+    files:
+      - Amazonator - The Nation of Power (Japan).bin
+    format: 1CD
+    url: Amazonator - The Nation of Power (Japan).zip # redump
+  igdb_slug: amazonator-the-nation-of-power
+  lang: jp
+  media_assets:
+    cover:
+      image_id: 01a2a644-235c-7400-97f5-480665178fc8
+    screenshots: []
+  name: 'Amazonator: The Nation of Power'
+  platform: win
+  publisher: PISTON Interactive
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: '2026.10.01'
+  uuid: 01a2a644-235c-7400-97f5-480665178fc8
+  year_released: 1994
+  tags:
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - gen_run_script:
+              path: '{FIRST_CD_DRIVE}\AMAZ.EXE'
