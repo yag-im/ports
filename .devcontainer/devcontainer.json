@@ -24,6 +24,7 @@
         }
     },
     "postCreateCommand": ".devcontainer/post-create.sh",
+    "postStartCommand": ".devcontainer/post-start.sh",
     // /boot and /lib/modules are required by libguestfs' supermin vm
     "mounts": [
         "source=${env:HOME}${env:USERPROFILE}/.ssh,target=/home/vscode/.ssh,type=bind",
