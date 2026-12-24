@@ -1,0 +1,46 @@
+descr:
+  distro:
+    files:
+      - Fitz.iso
+    format: 1CD
+    url: https://archive.org/download/fitz_20260210/Fitz.iso
+  igdb_slug: the-edmund-fitzgerald-interactive-explorer
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2a94a-e59e-7b83-9956-8a27cd9fccff
+    screenshots: []
+  name: The Edmund Fitzgerald Interactive Explorer
+  platform: win
+  publisher: International Software Engineering
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2a94a-e59e-7b83-9956-8a27cd9fccff
+  year_released: 1996
+  tags:
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\FITZ.EXE'
