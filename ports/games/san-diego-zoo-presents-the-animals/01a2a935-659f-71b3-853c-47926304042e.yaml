@@ -1,0 +1,48 @@
+descr:
+  distro:
+    files:
+      - San Diego Zoo Presents, The... The Animals! (USA) (Rerelease).bin
+    format: 1CD
+    url: San Diego Zoo Presents, The... The Animals! (USA) (Rerelease).zip # redump
+    # v2.0
+  igdb_slug: san-diego-zoo-presents-the-animals
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2a935-659f-71b3-853c-47926304042e
+    screenshots: []
+  name: 'The San Diego Zoo Presents: The Animals!'
+  platform: win
+  publisher: The Software Toolworks
+  refs:
+    ag_id:
+    lutris_id: san-diego-zoo-presents-the-animals
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2a935-659f-71b3-853c-47926304042e
+  year_released: 1992
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\ANIMALS.EXE'
