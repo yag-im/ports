@@ -1,0 +1,50 @@
+descr:
+  distro:
+    files:
+      - TALLULAH.ISO
+    format: 1CD
+    url: https://archive.org/download/little-monsters-tallulah/TALLULAH.ISO
+  igdb_slug: little-monsters-tell-tale-tallulah-in-it-wasnt-me
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2a552-c4ca-75c5-a214-6101ae541b88
+    screenshots: []
+  name: "Little Monsters: Tell-Tale Tallulah in It Wasn't Me!"
+  platform: win
+  publisher: Ransom Publishing
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    # readme
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2a552-c4ca-75c5-a214-6101ae541b88
+  year_released: 2001
+  tags:
+    - kids
+    - edutainment
+    - little-monsters
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        app_drive_size: 40 # uses 35
+        flavor: WIN95OSR25
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\Tallulah\Tallulah.exe'
