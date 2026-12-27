@@ -1,0 +1,46 @@
+descr:
+  distro:
+    files:
+      - Bolibompa - Drakens hus (Sweden).bin
+    format: 1CD
+    url: Bolibompa - Drakens hus (Sweden).zip # redump
+  igdb_slug: bolibompa-drakens-hus
+  lang: sv
+  media_assets:
+    cover:
+      image_id: 01a2b34a-a26d-7fa7-bec5-93d991e23d21
+    screenshots: []
+  name: 'Bolibompa: Drakens hus'
+  platform: win
+  publisher: Levande Böcker
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 16
+    screen_height: 600
+    screen_width: 800
+  runner:
+    name: qemu
+    ver: '11.1.3'
+  uuid: 01a2b34a-a26d-7fa7-bec5-93d991e23d21
+  year_released: 2001
+  tags:
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - qemu:
+        flavor: WINXPSP3
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\setup.exe'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\Bolibompa.exe'
+# SafeDisc protection

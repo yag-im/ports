@@ -1,0 +1,44 @@
+descr:
+  distro:
+    files:
+      - Loewenzahn_1.bin
+    format: 1CD
+    url: https://archive.org/details/loewenzahn-1-terzio-1998-de
+  igdb_slug: lowenzahn-geschichten-aus-natur-umwelt-und-technik
+  lang: de
+  media_assets:
+    cover:
+      image_id: 01a2b515-de60-757a-8dc2-48471e2ccdb7
+    screenshots: []
+  name: 'Löwenzahn: Geschichten aus Natur, Umwelt und Technik'
+  platform: win
+  publisher: Tandem Verlag
+  refs:
+    ag_id:
+    lutris_id: lowenzahn-geschichten-aus-natur-umwelt-und-technik
+    mg_id: 107151
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2b515-de60-757a-8dc2-48471e2ccdb7
+  year_released: 1997
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - gen_run_script:
+              path: '{FIRST_CD_DRIVE}\startw31.exe'
