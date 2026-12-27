@@ -1,0 +1,47 @@
+descr:
+  distro:
+    files:
+      - Grossology (USA).cue
+    format: 1CD
+    url: Grossology (USA).zip # redump
+  igdb_slug: planet-dexters-grossology
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2b8b8-c865-716e-9db3-4df3e027ef6d
+    screenshots: []
+  name: Planet Dexter's Grossology
+  platform: win
+  publisher: SegaSoft
+  refs:
+    ag_id:
+    lutris_id: planet-dexters-grossology
+    mg_id: 13056
+    pcgw_id: Grossology
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2b8b8-c865-716e-9db3-4df3e027ef6d
+  year_released: 1997
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}/{descr[distro][files][0]}'
+              letter: '{FIRST_CD_DRIVE_LETTER}'
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\GROSS.EXE'
