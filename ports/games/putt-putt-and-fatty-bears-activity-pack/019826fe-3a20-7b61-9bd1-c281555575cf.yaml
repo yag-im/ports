@@ -7,6 +7,9 @@ descr:
   igdb_slug: putt-putt-and-fatty-bears-activity-pack
   lang: en
   media_assets:
+    cover:
+      image_id: 019826fe-3a20-7b61-9bd1-c281555575cf
+    screenshots: []
   name: Putt-Putt and Fatty Bear's Activity Pack
   platform: win
   publisher: Humongous Entertainment
