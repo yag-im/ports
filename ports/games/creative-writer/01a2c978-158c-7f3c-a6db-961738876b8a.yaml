@@ -1,0 +1,47 @@
+descr:
+  distro:
+    files:
+      - Creative Writer (1994)(Microsoft Home)[Mac-PC].iso
+    format: 1CD
+    url: https://archive.org/download/creative-writer/Creative%20Writer%20%281994%29%28Microsoft%20Home%29%5BMac-PC%5D.iso
+  igdb_slug: creative-writer
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2c978-158c-7f3c-a6db-961738876b8a
+    screenshots: []
+  name: Creative Writer
+  platform: win
+  publisher: Microsoft
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2c978-158c-7f3c-a6db-961738876b8a
+  year_released: 1994
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\SETUP.EXE'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DRIVE}\MSKIDS\WRITER.EXE'
