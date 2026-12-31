@@ -1,0 +1,52 @@
+descr:
+  distro:
+    files:
+      - LZ_2.iso
+    format: 1CD
+    url: https://archive.org/download/lz-2_20220119/LZ_2.iso
+  igdb_slug: lowenzahn-2-geschichten-aus-natur-umwelt-und-technik
+  lang: de
+  media_assets:
+    cover:
+      image_id: 01a2c982-a9a7-7fce-8450-475e620d002c
+    screenshots: []
+  name: 'Löwenzahn 2: Geschichten aus Natur, Umwelt und Technik'
+  platform: win
+  publisher: Tandem Verlag
+  refs:
+    ag_id:
+    lutris_id: lowenzahn-2-geschichten-aus-natur-umwelt-und-technik
+    mg_id: 188409
+    pcgw_id:
+    qz_id:
+  reqs:
+    # app exec
+    color_bits: 16
+    screen_height: 600
+    screen_width: 800
+  runner:
+    name: wine
+    ver: '11.0'
+  uuid: 01a2c982-a9a7-7fce-8450-475e620d002c
+  year_released: 1999
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - extract:
+        src: '{SRC_DIR}'
+        dest: '{DEST_DIR}'
+        cd_images_as_letters: true
+    - wine:
+        os_ver: win98
+        tasks:
+          - mount:
+              letter: '{FIRST_CD_DRIVE_LETTER}'
+              src: '{DEST_DIR}/{FIRST_CD_DRIVE_LETTER}'
+          - run:
+              path: '{FIRST_CD_DRIVE}\autorun.exe' # QT v3.0.2
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\lz2_95.exe'
+# qemu:WINXPSP3: sound hiccups (even with disabled acceleration)

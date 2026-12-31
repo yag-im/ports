@@ -33,6 +33,8 @@ installer:
     - copy_src_cd_images:
     - qemu:
         flavor: WINXPSP3
+        conf:
+          disable_sound_hw_accel: true
         tasks:
           - mount:
               letter: '{FIRST_CD_DRIVE_LETTER}'
@@ -44,4 +46,3 @@ installer:
               exit: false
           - gen_run_script:
               path: '{APP_DRIVE}\Mia2\Mia2.exe'
-# TODO: distorted sound: disable hardware sound acceleration in Volume -> Advanced properties

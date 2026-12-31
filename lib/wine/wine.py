@@ -200,6 +200,8 @@ class Wine:
             return "sv_SE.UTF8"
         elif self.lang == "fi":
             return "fi_FI.UTF8"
+        elif self.lang == "de":
+            return "de_DE.UTF8"
         elif self.lang == "multi":
             return "en_US.UTF8"
         else:
