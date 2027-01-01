@@ -1,0 +1,48 @@
+descr:
+  distro:
+    files:
+      - Gus Goes to the Megarific Museum (1997)(Modern Media Ventures)[Mac-PC].iso
+    format: 1CD
+    url: https://archive.org/download/gus-goes-to-the-megarific-museum/Gus%20Goes%20to%20the%20Megarific%20Museum%20%281997%29%28Modern%20Media%20Ventures%29%5BMac-PC%5D.iso
+  igdb_slug: gus-goes-to-the-megarific-museum
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2d33f-012a-78ee-b029-a5d5b77664a8
+    screenshots: []
+  name: Gus Goes to the Megarific Museum
+  platform: win
+  publisher: Modern Media Ventures
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    # readme
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2d33f-012a-78ee-b029-a5d5b77664a8
+  year_released: 1997
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\install.exe'
+              exit: false
+          - gen_run_script:
+              path: '{FIRST_CD_DRIVE}\museum.exe'
