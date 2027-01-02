@@ -1,0 +1,49 @@
+descr:
+  distro:
+    files:
+      - Tizzy's Toybox.iso
+    format: 1CD
+    url: https://archive.org/download/sherston-software-nursery-rhyme-time_202307/Tizzy%27s%20Toybox.iso
+  igdb_slug: tizzys-toybox
+  lang: en
+  media_assets:
+    cover:
+      image_id: 01a2d466-ba8a-75c8-88ee-6c57781b7cf4
+    screenshots: []
+  name: Tizzy's Toybox
+  platform: win
+  publisher: Sherston Software
+  refs:
+    ag_id:
+    lutris_id:
+    mg_id:
+    pcgw_id:
+    qz_id:
+  reqs:
+    color_bits: 8
+    screen_height: 480
+    screen_width: 640
+  runner:
+    name: dosbox-x
+    ver: 2026.10.01
+  uuid: 01a2d466-ba8a-75c8-88ee-6c57781b7cf4
+  year_released: 1997
+  tags:
+    - kids
+    - edutainment
+installer:
+  tasks:
+    - copy_src_cd_images:
+    - dosbox:
+        flavor: WIN311
+        tasks:
+          - mount:
+              src: '{DEST_DIR}'
+              cd_images_as_letters: true
+          - run:
+              path: '{FIRST_CD_DRIVE}\PC\setup.exe'
+              exit: false
+          - gen_run_script:
+              path: '{APP_DIR}\playbook.exe'
+              args:
+                - '{FIRST_CD_DRIVE}\DATA'
